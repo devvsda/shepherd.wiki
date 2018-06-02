@@ -135,32 +135,34 @@
     node_execution|Maintains state of given node (fundamental unit of workflow).
 
 
-        * Table#1 - client_details
+    1. Table#1 - client_details
 
 
-        Column|Responsibility|Comments
-        --|--|--
-        client_id|Client unique identifier
-        client_name|Name of client
-        Created_at|Creation time
-        Updated_at|Last update time
-        Created_by|Submitter name
+    Column|Responsibility|Comments
+    --|--|--
+    client_id|Client unique identifier
+    client_name|Name of client
+    Created_at|Creation time
+    Updated_at|Last update time
+    Created_by|Submitter name
 
 
-        * Table#2 - endpoint_details
-
-Column|Responsibility|Comments
---|--|--
-endpoint_id|Endpoint unique identifier
-client_id|Which client is the owner of this endpoint
-workflow_graph|DAG graph details In XML format.
-endpoint_details|Endpoint file details in JSON format
-created_At|Creation time
-updated_At|Last update time
-created_by|Submitter name
+    2. Table#2 - endpoint_details
 
 
-        * Table#3 - object_execution
+    Column|Responsibility|Comments
+    --|--|--
+    endpoint_id|Endpoint unique identifier
+    client_id|Which client is the owner of this endpoint
+    workflow_graph|DAG graph details In XML format.
+    endpoint_details|Endpoint file details in JSON format
+    created_At|Creation time
+    updated_At|Last update time
+    created_by|Submitter name
+
+
+    3. Table#3 - object_execution
+
 
 Column|Responsibility|Comments
 --|--|--
@@ -178,7 +180,8 @@ created_by|Submitter name
 
 
 
-        * Table#4 - node_execution
+    4. Table#4 - node_execution
+
 
 Column|Responsibility|Comments
 --|--|--
