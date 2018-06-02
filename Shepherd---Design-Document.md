@@ -1,3 +1,5 @@
+[[https://github.com/devvsda/shephard/blob/master/diagrams/logo.png]]
+
 * **Introduction** **-**
 
     Shepherd is a heterogeneous workflow executor service. This helps to execute workflow which can contain heterogeneous nodes as well. This majorly focused to solve those business problem
