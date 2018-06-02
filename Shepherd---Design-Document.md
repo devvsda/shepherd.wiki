@@ -79,13 +79,13 @@
 
 
 * **Workflows -**
-    * Client registration workflow - 
+    * **Client registration workflow -**
         1. This is the very first step. This is the API through which client can register himself in Shepherd.
         2. While registering, client has to pass “clientName”. [Currently, skipping security discussion. Will prioritise in V2 cut.]
 
         [[https://github.com/devvsda/shephard/blob/master/diagrams/client_registration.png]]
 
-    * Endpoint creation workflow -
+    * **Endpoint creation workflow -**
         1. This API helps to create new endpoint. There can be multiple endpoints against single client. For example, for client ->  “data_platform”, possible endpoints -> “data_platform_beta”, 
 “data_platform_staging”, “data_platform_prod”, “hitesh_dev_data_platform”, etc.
         2. To setup endpoint, client has to share workflow graph (in xml format), and corresponding endpoint details (in son format).
@@ -93,7 +93,7 @@
         [[https://github.com/devvsda/shephard/blob/master/diagrams/client_endpoint_creation.png]]
                 
                 
-    * Execute workflow -
+    * **Execute workflow -**
         1. This API helps to execute workflow.
         2. For executing workflow, client has to pass clientName, endpoint, initial payload. Shepherd will return objectId (Identifier of workflow in Shepherd).
         3. Parameters to call, clientName, endpoint, and initial payload.
@@ -101,31 +101,32 @@
         [[https://github.com/devvsda/shephard/blob/master/diagrams/execute_workflow.png]]
                     
 
-    * Resume workflow -
+    * **Resume workflow -**
         1. This helps to resume workflow from where it failed last time.
         2. When Shepherd gets request to execute workflow, it generates objectId for the same. Also, it creates execution_id, which is the actual running instance of given objectId (client request).
         3. One ObjectId can contain multiple executionIds. It depends upon  how many times client requested for restart operation.
         4. Parameters : ObjectId
 
-    * Restart workflow -
+    * **Restart workflow -**
         1. This API helps to restart workflow, This means, it kills the current running instance of given objectId, if there is any and start a new running instance.
         2. By this operation, it increases the total execution counts by 1 for given object id.
         3. Parameters : ObjectId
 
-    * Kill workflow -
+    * **Kill workflow -**
         1. This API helps to kill the workflow. This means, it kills the current running instance of given objectId, if there is any.
         2. Parameters : ObjectId
 
-    * Get status -
+    * **Get status -**
         1. This API helps to get status of given workflow. Possible status -> PROCESSING, COMPLETED, FAILED
         2. Parameters : Object
 
 
-* Schema design -
+* **Schema design -**
+
      In this section, I will cover schema design, and tables that is required to manage various of Shepherd.
 
 
-    * Tables -
+    * **Tables -**
 
     Tables|Responsibility|Comments
     --|--|--
@@ -135,7 +136,7 @@
     node_execution|Maintains state of given node (fundamental unit of workflow).
 
 
-    1. Table#1 - client_details
+    1. **Table#1 - client_details**
 
 
     Column|Responsibility|Comments
@@ -147,7 +148,7 @@
     Created_by|Submitter name
 
 
-    2. Table#2 - endpoint_details
+    2. **Table#2 - endpoint_details**
 
 
     Column|Responsibility|Comments
@@ -161,39 +162,43 @@
     created_by|Submitter name
 
 
-    3. Table#3 - object_execution
 
-
-Column|Responsibility|Comments
---|--|--
-object_id|Object unique identifier
-execution_id|Execution identifier 
-endpoint_id|Endpoint identifier, on which this execution is running
-status|Status of this object’s execution
-error_message|Reason of failure, if any
-processed_nodes|List of Nodes that already processed in given execution
-current_executing_nodes|List of Nodes that are currently under processing in given execution
-upcoming_nodes|List of Nodes that will come to get processed.
-created_at|Creation time
-updated_at|Last updated time
-created_by|Submitter name
+    3. **Table#3 - object_execution**
 
 
 
-    4. Table#4 - node_execution
+    Column|Responsibility|Comments
+    --|--|--
+    object_id|Object unique identifier
+    execution_id|Execution identifier 
+    endpoint_id|Endpoint identifier, on which this execution is running
+    status|Status of this object’s execution
+    error_message|Reason of failure, if any
+    processed_nodes|List of Nodes that already processed in given execution
+    current_executing_nodes|List of Nodes that are currently under processing in given execution
+    upcoming_nodes|List of Nodes that will come to get processed.
+    created_at|Creation time
+    updated_at|Last updated time
+    created_by|Submitter name
 
 
-Column|Responsibility|Comments
---|--|--
-node_id|Node unique identifier
-Execution_id|Execution identifier, under which this node is running
-status|Status of node
-error_message|Reason of failure, if any
-created_at|Creation time
-updated_at|Last updated time
-created_by|Submitter name
+
+    4. **Table#4 - node_execution**
 
 
 
-References -
-* [ Cosmos DB’s maximum document size] https://docs.microsoft.com/en-gb/azure/cosmos-db/sql-api-resources#documents
+    Column|Responsibility|Comments
+    --|--|--
+    node_id|Node unique identifier
+    Execution_id|Execution identifier, under which this node is running
+    status|Status of node
+    error_message|Reason of failure, if any
+    created_at|Creation time
+    updated_at|Last updated time
+    created_by|Submitter name
+
+
+
+* **References -**
+
+    * [ Cosmos DB’s maximum document size] https://docs.microsoft.com/en-gb/azure/cosmos-db/sql-api-resources#documents
