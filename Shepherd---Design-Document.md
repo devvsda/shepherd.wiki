@@ -2,12 +2,11 @@
 
 * **Introduction** **-**
 
-    Shepherd is a heterogeneous workflow executor service. This helps to execute workflow which can contain heterogeneous nodes as well. This majorly focused to solve those business problem
- which can not be complete in single process unit.
+    Shepherd is a platform to create, schedule and monitor workflows programmatically in any language. Shepherd can support conditional workflows as well as un-conditional workflows. Shepherd is a Software as a service, where clients can register themselves, create multiple endpoints, and execute workflows in any programming language, or multiple programming languages in a single workflow. Currently, Shepherd has an integration with AWS SNS, from which client can get notification once workflow processing completes.
 
 
 * **Major features -**
-    * Nodes can be heterogeneous in single workflow.
+    * Nodes can be heterogeneous in a single workflow.
        * Explaining with e-commerce reversal use-case :
           * In reversal workflow, the major involvements are : 
             * Take back already paid taxes from government.
@@ -15,7 +14,7 @@
             * Start transportation to pick shipment.
             * Return/Collect money from seller.
             * Do all ledgering.
-        * Above nodes together forms a single workflow. All these nodes are individual teams, and they have their codebase in different language. At the same time, they have to collaborate with each other to complete reversal (return/replacement) for given end customer. For this use-case, workflow with heterogeneous node support is must.
+        * Above nodes together forms a single workflow. All these nodes can be individual teams, and they may have their codebase in different languages. At the same time, they have to collaborate with each other to complete reversal (return/replacement) for given end customer. For this use-case, workflow with heterogeneous node support is must.
     * Supported workflows - Conditional and Plain workflow.
         * Conditional workflow - Conditional workflow is a workflow that executes child node on the basis of parent node’s response (which is name of an edge)
         * Plain workflow - Plain workflow is a workflow that executes all its child nodes once all parent nodes completed successfully. This type of workflow is very famous in data analytics. Ex -> ETL executions.
