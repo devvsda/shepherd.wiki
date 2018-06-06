@@ -126,7 +126,6 @@
 
 Features|Azkaban|AirFlow|Shepherd
 ---|---|---|---
-Programming language|Java|Python|Java
 Support of Conditional workflows|No|No|Yes
 Support of UnConditional workflows|Yes|Yes|Yes
 Support of Scheduling existing workflow|Yes|Yes|Yes
