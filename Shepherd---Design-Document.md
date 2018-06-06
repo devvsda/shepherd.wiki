@@ -122,6 +122,21 @@
         2. Parameters : Object
 
 
+* **Comparisons with similar open source products-**
+
+Features|Azkaban|AirBnB|Shepherd
+---|---|---|---
+Programming language|Java|Python|Java
+Where Business logic resides|Inside service boundary as JAR bundle|Inside service boundary|Outside service boundary.
+How executions happens|Runs workflow by executing corresponding Class|Runs workflow by executing corresponding script|Hits client endpoint.  Ex- REST.
+Fundamental concept|Client logic resides in Azkaban as library|Client logic resides in AirBnB as library|Shepherd follows SOA architecture
+Clients task after upgrading logic| Client has to update given JAR for all workflows| Client has to update given JAR for all workflows|No post deployment tasks, as Business logic is totally decouples outside from Shepherd boundary
+Available SDK|Java, HTTP|Python, HTTP|Java, Python, HTTP
+
+
+
+
+
 * **Schema design -**
 
      In this section, I will cover schema design, and tables that is required to manage various of Shepherd.
