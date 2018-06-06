@@ -129,6 +129,7 @@ Features|Azkaban|AirFlow|Shepherd
 Programming language|Java|Python|Java
 Support of Conditional workflows|No|No|Yes
 Support of UnConditional workflows|Yes|Yes|Yes
+Support of Scheduling existing workflow|Yes|Yes|Yes
 UI support to create/execute/manage workflows|No|No|Yes
 Fundamental concept|Client logic resides in Azkaban as library|Client logic resides in AirFlow as library|Shepherd follows SOA architecture
 Where Business logic resides|Inside service boundary as JAR bundle|Inside service boundary|Outside service boundary.
