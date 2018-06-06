@@ -126,7 +126,7 @@
 
 Features|Azkaban|AirFlow|Shepherd
 ---|---|---|---
-Support of Conditional workflows|No|No|Yes
+Support of Conditional workflows|No|Yes|Yes
 Support of UnConditional workflows|Yes|Yes|Yes
 Support of Scheduling existing workflow|Yes|Yes|Yes
 UI support to create/execute/manage workflows|No|No|Yes
