@@ -73,3 +73,66 @@ If endpoint already exists :
 }
 ```
 
+
+Update Workflow XML File
+
+        String graphFilePath = "./src/test/resources/sample_workflow.xml";
+
+        ShepherdResponse registerEndpointResponse = shepherdClient.updateWorkflowDetails("dominos", "logistics_dev", graphFilePath);
+
+Response -
+{  
+   "resource_name":"UPDATE_ENDPOINT",
+   "response_time":"2019-04-29 19:22:30",
+   "server_name":"Hiteshs-MacBook-Pro.local",
+   "message":"Update workflow details of endpoint successfully",
+   "error_message":null,
+   "response_data":null
+}
+
+
+Update Node endpoint details JSON File
+
+        String endpointFilePath = "./src/test/resources/workflow_configuration.json";
+
+        ShepherdResponse registerEndpointResponse = shepherdClient.updateEndpointDetails("dominos", "logistics_dev", endpointFilePath);
+
+Response 
+
+{  
+   "resource_name":"UPDATE_ENDPOINT",
+   "response_time":"2019-04-29 19:23:10",
+   "server_name":"Hiteshs-MacBook-Pro.local",
+   "message":"Update endpoint details of endpoint successfully",
+   "error_message":null,
+   "response_data":null
+}
+
+Execute Endpoint
+
+        String clientName = "dominos";
+        String endpointName = "logistics_dev";
+
+        Map<String, Object> initialPayload = new HashMap<String, Object>()
+        {{
+            put("size", "medium");
+            put("base", "cheese_crust");
+            put("name", "farm_hosue");
+        }};
+
+        ShepherdResponse executeEndpointResponse = shepherdClient.executeEndpoint(clientName, endpointName, initialPayload);
+
+
+Response 
+
+{  
+   "resource_name":"EXECUTE_WORKFLOW",
+   "response_time":"2019-04-29 19:26:21",
+   "server_name":"Hiteshs-MacBook-Pro.local",
+   "message":"Workflow triggered successfully.",
+   "error_message":null,
+   "response_data":{  
+      "execution_id":47
+   }
+}
+
