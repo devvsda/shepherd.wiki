@@ -1,1 +1,1 @@
-![Shepherd Architecture Diagram](diagrams/Shepherd architecture (1).png)TODO
+![Shepherd Architecture Diagram](https://github.com/devvsda/shepherd/blob/master/diagrams/Shepherd%20architecture%20(1).png)
