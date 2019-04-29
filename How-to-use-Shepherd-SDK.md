@@ -35,7 +35,7 @@ If given client already exists,
 }
 ```
 
-## Create Endpoint :
+# Create Endpoint :
 
 ```
 String graphFilePath = "./src/test/resources/sample_workflow.xml";
@@ -44,7 +44,7 @@ String endpointFilePath = "./src/test/resources/workflow_configuration.json";
 ShepherdResponse registerEndpointResponse = shepherdClient.registerEndpoint("dominos", "logistics_dev", graphFilePath, endpointFilePath);
 ```
 
-Response :
+## Response :
 
 If endpoint doesn't exists :
 
@@ -74,13 +74,13 @@ If endpoint already exists :
 ```
 
 
-Update Workflow XML File
+# Update Workflow XML File
 ```
         String graphFilePath = "./src/test/resources/sample_workflow.xml";
 
         ShepherdResponse registerEndpointResponse = shepherdClient.updateWorkflowDetails("dominos", "logistics_dev", graphFilePath);
 ```
-Response -
+## Response -
 ```
 {  
    "resource_name":"UPDATE_ENDPOINT",
@@ -92,13 +92,13 @@ Response -
 }
 ```
 
-Update Node endpoint details JSON File
+# Update Node endpoint details JSON File
 ```
         String endpointFilePath = "./src/test/resources/workflow_configuration.json";
 
         ShepherdResponse registerEndpointResponse = shepherdClient.updateEndpointDetails("dominos", "logistics_dev", endpointFilePath);
 ```
-Response 
+## Response 
 ```
 {  
    "resource_name":"UPDATE_ENDPOINT",
@@ -109,7 +109,7 @@ Response
    "response_data":null
 }
 ```
-Execute Endpoint
+# Execute Endpoint
 
 ```
         String clientName = "dominos";
@@ -125,7 +125,7 @@ Execute Endpoint
         ShepherdResponse executeEndpointResponse = shepherdClient.executeEndpoint(clientName, endpointName, initialPayload);
 ```
 
-Response 
+## Response 
 
 ```
 {  
