@@ -1,4 +1,4 @@
-This wiki explains architecture of Shepherd in detail.
+**This wiki explains architecture of Shepherd in detail.**
 
 # Component Diagram
 
