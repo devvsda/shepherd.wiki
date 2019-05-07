@@ -43,9 +43,8 @@ Shepherd is using RabbitMQ for all its pub-sub use-cases. Shepherd maintains 2 q
 
 ## MongoDB
 
-Shepherd is using MongoDB for sharing data/information between nodes under one execution.
-
+Shepherd is using MongoDB for sharing data/information between nodes under execution. With this responsibility, we can also call it "Inter Node Communication" component. This helps any node to put any data, which later on used by any subsequent node. This document will be available in DB for 1 month, which can be used for auditing purpose. After a month, Shepherd will hard delete that document. Customer will get 2 MB space per execution._(Restriction by MongoDB)_ It's a recommendation to share only metadata through given document.
 
 ## SQL Database
 
-
+Shepherd is using SQL database to store state of Execution, and Node. It also maintains client, and endpoint details, which can be retrieved through Shepherd-web or Rest-APIs. Currently, Shepherd is using MySQL engine through JDBI. To know about current database schema in detail, please check : [Shepherd Database Schema](https://github.com/devvsda/shepherd/wiki/Database-Schema) 
