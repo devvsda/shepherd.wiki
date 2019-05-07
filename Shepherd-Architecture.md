@@ -23,10 +23,9 @@ In this section, we will cover the responsibilities played by major components.
 
 Shepherd-Core is the web-server, which serves requests coming from Shepherd-Web/Rest-API. This is the entry-point component in Shepherd-backend, which means it plays a request management role as well. This component serves few requests in a sync way, for example : Client Registration, Endpoint Registration, Update endpoints, Retrieve state of given endpoint execution. And, others in async way, for example : Execute endpoint. For this use-case, it pushes Node-Message to RabbitMQ, which later served by Node-Executor.
 
-
 ## Node-Executor
 
-Node-Executor is a Node-Messages consumer running over RabbitMQ. This component consumes messages and process all fetched nodes. It uses "Ready to Execute" Queue(also known as primary Queue) for consuming node-messages.  
+Node-Executor is a Node-Messages Consumer running over RabbitMQ. This component consumes messages and process all fetched nodes. It uses "Ready to Execute" Queue(also known as Primary Queue) for consuming node-messages.  
 Execution of Node includes below steps :
 1. Execute Client API.
 2. Update State of Node, and execution in MSSQL.
@@ -34,4 +33,18 @@ Execution of Node includes below steps :
 4. Push ready to execute nodes into Primary Queue(Ready to Execute Queue), and remaining in Secondary Queue
 Secondary Queue is used to avoid any Node to become Zombie in execution race condition.
 
- 
+## Node-Tracker
+
+Node-Tracker is a Node-Messages Consumer running over RabbitMQ. It uses "Not ready to execute" Queue(also known as Secondary Queue) for consuming node-messages. This helps Shepherd to avoid making any node in Zombie state. Eventually, it saves Execution from entering into Zombie state. The whole responsibility of this component to promote node-message from secondary to primary Queue once its ready to get executed.
+
+## RabbitMQ
+
+Shepherd is using RabbitMQ for all its pub-sub use-cases. Shepherd maintains 2 queues in RabbitMQ : "Ready to execute Queue"(also known as Primary Queue), and "Not Ready to execute Queue"(also known as Secondary Queue). Shepherd-core is pushing node-messages in primary Queue whenever it gets execute workflow request, Node-Executor is pushing node-messages in Secondary Queue, when currently touched node is not ready to process, and Node-tracker is promoting node-message from secondary to primary Queue, once its ready to get executed or discarding the node-message, if its in processing state already by some other process. This helps Shepherd to avoid any duplicity at Node level.
+
+## MongoDB
+
+
+
+## SQL Database
+
+
