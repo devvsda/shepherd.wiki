@@ -43,6 +43,7 @@ Shepherd is using RabbitMQ for all its pub-sub use-cases. Shepherd maintains 2 q
 
 ## MongoDB
 
+Shepherd is using MongoDB for sharing data/information between nodes under one execution.
 
 
 ## SQL Database
