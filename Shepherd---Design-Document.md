@@ -4,30 +4,6 @@
 
     Shepherd is a platform to create, schedule and monitor workflows programmatically in any language. Shepherd can support conditional workflows as well as un-conditional workflows. Shepherd is a Software as a service, where clients can register themselves, create multiple endpoints, and execute workflows in any programming language, or multiple programming languages in a single workflow. Currently, Shepherd has an integration with AWS SNS, from which client can get notification once workflow processing completes.
 
-
-* **Major features -**
-    * Nodes can be heterogeneous in nature in a single workflow.
-       * Explaining with e-commerce reversal use-case :
-          * In reversal workflow, the major involvements are : 
-            * Collect already paid taxes from government.
-            * Give back product amount to customer.
-            * Collect shipment from Customer.
-            * Return/Collect money to/from seller.
-            * Do required ledgering.
-        * Above nodes together forms a single workflow. All these nodes can be individual teams, and they may have their codebase in different languages. At the same time, they have to collaborate with each other to complete reversal (return/replacement) for given end customer. For this use-case, workflow with heterogeneous node support is must.
-    * Supported workflows - Conditional and Plain workflow.
-        * Conditional workflow - Conditional workflow is a workflow that executes child node on the basis of parent node’s response (which is name of an edge)
-        * Plain workflow - Plain workflow is a workflow that executes all its child nodes once all parent nodes completed successfully. This type of workflow is very famous in data analytics. Ex -> ETL executions.
-    * Execute workflow.
-    * Resume workflow.
-    * Restart workflow.
-    * Kill workflow.
-    * Retry given node with linear/exponential time-off.
-    * Get status.
-    * Notify client through AWS SNS/Azure Notification Hub.
-
-
-
 * **Component diagram -**
 
     Shepherd majorly contains 4 components in their architecture -
