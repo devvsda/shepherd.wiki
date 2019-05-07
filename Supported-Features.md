@@ -1,4 +1,4 @@
-# Feature List
+# Supported Feature List
 
 * Nodes can be **heterogeneous** in nature in a single workflow.
     * Explaining with e-commerce reversal use-case :
