@@ -25,6 +25,61 @@
 }
 ```
 
+## Get All Registered Clients
+
+* Method - GET
+* URI - /shephard-core/retrieve/client
+* Payload - N/A
+* Response -
+```
+{
+    "resource_name": "RETRIEVE_REGISTERED_CLIENTS",
+    "response_time": "2019-05-13 16:25:21",
+    "server_name": "MININT-F9R3ARB.northamerica.corp.microsoft.com",
+    "message": "Successfully retrieved registered clients",
+    "error_message": null,
+    "response_data": {
+        "registered_clients": [
+            {
+                "clientId": 15,
+                "clientName": "dominos",
+                "createdAt": "2019-04-29",
+                "updatedAt": "2019-04-29",
+                "submittedBy": "shepherd-core"
+            },
+            {
+                "clientId": 16,
+                "clientName": "dominos1",
+                "createdAt": "2019-05-01",
+                "updatedAt": "2019-05-01",
+                "submittedBy": "shepherd-core"
+            },
+            {
+                "clientId": 17,
+                "clientName": "hitesh_dev",
+                "createdAt": "2019-05-05",
+                "updatedAt": "2019-05-05",
+                "submittedBy": "shepherd-core"
+            },
+            {
+                "clientId": 18,
+                "clientName": "dominos11",
+                "createdAt": "2019-05-05",
+                "updatedAt": "2019-05-05",
+                "submittedBy": "shepherd-core"
+            },
+            {
+                "clientId": 19,
+                "clientName": "swiggy",
+                "createdAt": "2019-05-13",
+                "updatedAt": "2019-05-13",
+                "submittedBy": "shepherd-core"
+            }
+        ]
+    }
+}
+```
+
 ## Get Client Details
 
 * Method -
