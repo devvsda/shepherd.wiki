@@ -1,4 +1,6 @@
-## Comparisons with similar open source products
+<img src="https://github.com/devvsda/shephard/blob/master/diagrams/logo.png" height="200px" width="150px">
+
+# Comparisons with similar open source products
 
 Features|Azkaban|AirFlow|Shepherd
 ---|---|---|---
