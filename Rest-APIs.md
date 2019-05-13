@@ -152,28 +152,28 @@ clientName=dominos
 
 ## Get Execution state
 
-* Method -
-* URI -
+* Method - GET
+* URI - /shephard-core/retrieve/executionState
 * Payload -
 * Response -
 
 ## Resume Execution
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/manage/execution/resume 
 * Payload -
 * Response -
 
 ## Restart Execution
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/manage/execution/restart
 * Payload -
 * Response -
 
 ## Kill Execution
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/manage/execution/kill
 * Payload -
 * Response -
