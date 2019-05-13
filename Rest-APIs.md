@@ -28,7 +28,7 @@
 ## Get All Registered Clients
 
 * Method - GET
-* URI - /shephard-core/retrieve/client
+* URI - /shephard-core/retrieve/clients
 * Payload - N/A
 * Response -
 ```
@@ -82,10 +82,31 @@
 
 ## Get Client Details
 
-* Method -
-* URI -
-* Payload -
+* Method - GET
+* URI - /shephard-core/retrieve/client
+* Payload - 
+```
+clientName=dominos
+```
 * Response -
+```
+{
+    "resource_name": "RETRIEVE_CLIENT_DETAILS",
+    "response_time": "2019-05-13 16:35:07",
+    "server_name": "MININT-F9R3ARB.northamerica.corp.microsoft.com",
+    "message": "Successfully retrieved client details",
+    "error_message": null,
+    "response_data": {
+        "client_details": {
+            "clientId": 15,
+            "clientName": "dominos",
+            "createdAt": "2019-04-29",
+            "updatedAt": "2019-04-29",
+            "submittedBy": "shepherd-core"
+        }
+    }
+}
+```
 
 ## Register Endpoint
 
