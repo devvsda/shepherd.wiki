@@ -28,4 +28,9 @@ Shepherd-web is a Web portal to manage all your endpoints, CI/CD pipeline throug
 ## dominos-shepherd-client
 This is a sample module, which helps customers to write their APIs, and how to use Shepherd-SDK. Currently, we released Java SDK. Thats why, this module is in Java. It is using Jetty for its Web Server.
 
+## shepherd_installation
+This module helps to setup Shepherd server on deployment boxes. It contains Ansible scripts which connects local-box with deployment boxes, and deploy Shepherd server after removing old ones.
+
+## dominos_installation
+This module helps to setup Dominos(Shepherd's Sample Customer) server on deployment boxes. It contains Ansible scripts which connects local-box with deployment boxes, and deploy Dominos server after removing old ones.
     
