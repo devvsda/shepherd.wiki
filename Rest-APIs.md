@@ -113,6 +113,14 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/register/endpoint 
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "graphDetails": "Z",
+    "nodesDetails": "K"
+}
+```
 * Response -
 
 ## Update Workflow details (part of endpoint)
@@ -120,6 +128,13 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/update/endpoint/workflowDetails
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "graphDetails": "Z"
+}
+```
 * Response -
 
 ## Update Endpoint details (part of endpoint)
@@ -127,6 +142,14 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/update/endpoint/endpointDetails
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "nodesDetails": "K"
+}
+```
+*
 * Response -
 
 ## Get Endpoint
@@ -134,6 +157,10 @@ clientName=dominos
 * Method - GET
 * URI - /shephard-core/retrieve/endpoint
 * Payload -
+```
+clientName=X
+endpointName=Y
+```
 * Response -
 
 ## Get All Endpoint
@@ -141,6 +168,9 @@ clientName=dominos
 * Method - GET
 * URI - /shephard-core/retrieve/endpoints
 * Payload -
+```
+clientName=X
+```
 * Response -
 
 ## Execute endpoint
@@ -148,6 +178,13 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/execute/endpoint
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "initialPayload": "Z"
+}
+```
 * Response -
 
 ## Get Execution state
@@ -155,6 +192,12 @@ clientName=dominos
 * Method - GET
 * URI - /shephard-core/retrieve/executionState
 * Payload -
+```
+clientName=X
+endpointName=Y
+objectId=Z
+executionId=K
+```
 * Response -
 
 ## Resume Execution
@@ -162,6 +205,14 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/manage/execution/resume 
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "objectId": "Z",
+    "executionId": "K"
+}
+```
 * Response -
 
 ## Restart Execution
@@ -169,6 +220,14 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/manage/execution/restart
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "objectId": "Z",
+    "executionId": "K"
+}
+```
 * Response -
 
 ## Kill Execution
@@ -176,4 +235,12 @@ clientName=dominos
 * Method - POST
 * URI - /shephard-core/manage/execution/kill
 * Payload -
+```
+{
+    "clientName": "X",
+    "endpointName": "Y",
+    "objectId": "Z",
+    "executionId": "K"
+}
+```
 * Response -
