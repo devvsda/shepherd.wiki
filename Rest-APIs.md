@@ -110,36 +110,43 @@ clientName=dominos
 
 ## Register Endpoint
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/register/endpoint 
 * Payload -
 * Response -
 
 ## Update Workflow details (part of endpoint)
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/update/endpoint/workflowDetails
 * Payload -
 * Response -
 
 ## Update Endpoint details (part of endpoint)
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/update/endpoint/endpointDetails
 * Payload -
 * Response -
 
 ## Get Endpoint
 
-* Method -
-* URI -
+* Method - GET
+* URI - /shephard-core/retrieve/endpoint
+* Payload -
+* Response -
+
+## Get All Endpoint
+
+* Method - GET
+* URI - /shephard-core/retrieve/endpoints
 * Payload -
 * Response -
 
 ## Execute endpoint
 
-* Method -
-* URI -
+* Method - POST
+* URI - /shephard-core/execute/endpoint
 * Payload -
 * Response -
 
