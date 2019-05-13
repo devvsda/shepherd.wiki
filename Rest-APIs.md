@@ -2,10 +2,28 @@
 
 ## Register Client
 
-Method -
-URI -
-Payload -
-Response -
+* Method - POST
+* URI - /shephard-core/register/client
+* Payload -
+```
+{
+	"clientName" : "swiggy"
+}
+```
+
+* Response -
+```
+{
+    "resource_name": "REGISTER_CLIENT",
+    "response_time": "2019-05-13 16:23:14",
+    "server_name": "MININT-F9R3ARB.northamerica.corp.microsoft.com",
+    "message": "Client registered successfully",
+    "error_message": null,
+    "response_data": {
+        "ClientId": 19
+    }
+}
+```
 
 ## Get Client Details
 
