@@ -48,3 +48,12 @@ Client->Shepherd: request to kill given execution
 Shepherd->Dao: mark state to KILLED
 Shepherd->Client: killed execution successfully
 ```
+
+```
+title restart workflow
+
+Client->Shepherd: Request to restart given execution
+Shepherd->Shepherd: kill current execution under given objectId
+Shepherd->Shepherd: Execute new execution under given objectId
+Shepherd->Client: response : objectId, new executionId
+```
