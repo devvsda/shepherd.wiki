@@ -57,3 +57,13 @@ Shepherd->Shepherd: kill current execution under given objectId
 Shepherd->Shepherd: Execute new execution under given objectId
 Shepherd->Client: response : objectId, new executionId
 ```
+
+```
+title resume workflow
+
+Client->Shepherd: request to resume workflow
+Shepherd->Dao: Fetch all the processing/failed/killed state nodes
+Shepherd->RabbitMQ: Push above mentioned node-messages
+Shepherd->Dao: Mark state of execution as PROCESSING
+Shepherd->Client: response : objectId, ExecutionId
+```
