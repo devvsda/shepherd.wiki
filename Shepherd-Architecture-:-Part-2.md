@@ -66,8 +66,17 @@
 
 
 
+[Execute Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/execute_workflow.png)
 
+[Node Executor Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/Node%20Executor%20Workflow.png)
 
+[Node Tracker Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/Node%20Tracker%20Workflow.png)
+
+[Kill Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/Kill%20Workflow.png)
+
+[Restart Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/restart%20workflow.png)
+
+[Resume Workflow](https://github.com/devvsda/shepherd/blob/master/diagrams/resume%20workflow.png)
 
 
 
