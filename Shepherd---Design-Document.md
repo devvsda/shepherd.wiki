@@ -4,21 +4,6 @@
 
     Shepherd is a platform to create, schedule and monitor workflows programmatically in any language. Shepherd can support conditional workflows as well as un-conditional workflows. Shepherd is a Software as a service, where clients can register themselves, create multiple endpoints, and execute workflows in any programming language, or multiple programming languages in a single workflow. Currently, Shepherd has an integration with AWS SNS, from which client can get notification once workflow processing completes.
 
-* **Component diagram -**
-
-    Shepherd majorly contains 4 components in their architecture -
-    * **Shepherd-Core -** 
-        This is the core part of Shepherd service. This service maintains workflow nodes sequence, and executes nodes as per DAG sequence.
-    * **SQL Server -** 
-        This helps to maintain states of all objects, executions, nodes. These data can be used for auditing purpose in future.
-    * **Document DB -**
-        This helps to establish inter-node communication for a given node. Shepherd allocates 2 MB space to each execution for its inter-node communication.
-    * **Notification Hub -**
-        This helps to notify execution owner about state once execution completed (it can be successfully completed/failed).
-
-[[https://github.com/devvsda/shephard/blob/master/diagrams/Shephard.png]]
-
-
 * **Terminology -**
 
     * **Workflow -**
@@ -28,7 +13,7 @@
     * **Edge -**
         Edge is a connecting bridge between two nodes.
     * **Object -**
-       Processing request corresponding to a given workflow. It can be in any state -> PROCESSING/KILLED/COMPLETED/FAILED.
+       Processing request corresponding to a given endpoint. It can be in any state -> PROCESSING/KILLED/COMPLETED/FAILED.
     * **Execution -**
        Execution is the actual running instance of object. It can be in any state -> PROCESSING/KILLED/COMPLETED/FAILED.
 
