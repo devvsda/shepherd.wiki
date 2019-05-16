@@ -6,6 +6,24 @@
 
 Shepherd is a platform to create, schedule and monitor workflows programmatically in any language. Shepherd can support conditional workflows as well as un-conditional workflows. Shepherd is a Software as a service, where clients can register themselves, create multiple endpoints, and execute workflows in any programming language, or multiple programming languages in a single workflow. Currently, Shepherd has an integration with AWS SNS, from which client can get notification once workflow processing completes.
 
+
+
+# Terminology
+
+   * **Workflow -**
+        Workflow is a directed acyclic graph, which consists of Nodes, Edges.
+   * **Node -**
+                   Node is the fundamental unit of graph. We can consider it as single processing unit. Two nodes can be connected through edge.
+   * **Edge -**
+        Edge is a connecting bridge between two nodes.
+   * **Object -**
+       Processing request corresponding to a given endpoint. It can be in any state -> PROCESSING/KILLED/COMPLETED/FAILED.
+   * **Execution -**
+       Execution is the actual running instance of object. It can be in any state -> PROCESSING/KILLED/COMPLETED/FAILED.
+   * **Node-Message -**
+       Node-Message is a packet that stores in RabbitMQ. It contains all the information that is required to execute given node on Node-Executor/Node-Tracker.
+
+
 # Component Diagram
 
 ![Shepherd Architecture Diagram](https://github.com/devvsda/shepherd/blob/master/diagrams/Shepherd%20architecture%20(1).png)
