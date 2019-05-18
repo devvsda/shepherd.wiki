@@ -106,6 +106,54 @@ Below is the sample workflow details -
 </workflow>
 ```
 
+## Tags details -
+1. type : UNCONDITIONAL/CONDITIONAL.
+2. graph : It contains all the nodes information.
+   1. node : It contain single node information.
+      1. name : Name of node.
+      1. connections : List of connections to direct children.
+         1. connection : Single connection information.
+            1. edge : Edge name between parent and child node.
+            2. name : name of child node.
+      2. owner : owner of this node.
+    
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+
+    <type>UNCONDITIONAL/CONDITIONAL</type>
+
+    <graph>
+
+        <node>
+            <name>NAME NAME</name>
+            <connections>
+                <connection>
+                    <edge>EDGE NAME 1</edge>
+                    <node>CHILD NODE 1</node>
+                </connection>
+                <connection>
+                    <edge>EDGE NAME 2</edge>
+                    <node>CHILD NODE 2</node>
+                </connection>
+            </connections>
+            <owner>OWNER NAME (TEAM NAME)</owner>
+        </node>
+
+        <node>
+           ....
+        </node>
+
+        <node>
+           ....
+        </node>
+
+    </graph>
+
+</workflow>
+```
+
+
 # Node details
 This helps to define details of Node. It contains endpoint details of Client. Client has to create it in json format.
 
@@ -173,6 +221,46 @@ Sample node details -
         }
       ]
     }
+  ]
+}
+``` 
+
+## Fields information
+
+```
+{
+  # Single workflow can be owned by multiple teams. One team can own multiple nodes.
+  # teamConfigurations : Every team need to define its information like below sample.
+  "teamConfigurations": [
+    {
+      "owner": "OWNER NAME",
+      "serverDetails": {
+        "protocol": "http/https",
+        "hostName": "HOSTNAME : localhost/x.y.z.w",
+        "port": "PORT NUMBER"
+      },
+      # Global header details. By default, every node will use these headers. Node can also override any header that mentioned below.
+      "headers": {
+        "content-type": "application/json",
+        "KEY": "VALUE",
+        ....
+      },
+      # Information of nodes that is owned by this team.
+      "nodeConfigurations": [
+        {
+          "name": "NODE NAME",
+          "URI": "URI",
+          "httpMethod": "POST",
+          # Precedence of node level headers is higher than team level headers. Node can override any header, that is declared at team level.
+          "headers": {
+            "content-type": "application/pdf",
+            ....
+          }
+        },
+        ....
+      ]
+    },
+    ....
   ]
 }
 ``` 
